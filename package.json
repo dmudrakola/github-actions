@@ -1,0 +1,30 @@
+{
+  "name": "textkit",
+  "version": "0.1.0",
+  "description": "Small text utilities with a CLI, used as an end-to-end GitHub Actions project.",
+  "type": "module",
+  "bin": {
+    "textkit": "./src/cli.js"
+  },
+  "main": "./src/textkit.js",
+  "exports": {
+    ".": "./src/textkit.js"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "lint": "eslint .",
+    "test": "node --test",
+    "check": "npm run lint && npm test",
+    "start": "node src/cli.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0"
+  },
+  "license": "MIT"
+}
