@@ -6,6 +6,8 @@ on:
 
 permissions:
   contents: write
+  id-token: write
+  attestations: write
 
 jobs:
   release:
@@ -36,6 +38,11 @@ jobs:
     
       - name: Run smoke tests
         run: bash scripts/smoke-test.sh      
+
+      - name: Generate artifact attestation
+        uses: actions/attest@v4
+        with:
+          subject-path: 'textkit-*.tgz'
 
       - name: Create GitHub Release
         env:
