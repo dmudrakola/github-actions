@@ -33,6 +33,9 @@ jobs:
 
       - name: Pack npm tarball
         run: npm pack
+    
+      - name: Run smoke tests
+        run: bash scripts/smoke-test.sh      
 
       - name: Create GitHub Release
         env:
